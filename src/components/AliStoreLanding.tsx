@@ -15,6 +15,7 @@ import ProductCard from './ProductCard';
 import styles from './AliStoreLanding.module.css';
 import { storeTheme } from '@/lib/store-theme';
 import StorePaymentBenefits from './StorePaymentBenefits';
+import VerifiedStoreBenefits, { verifiedStoreTitles } from './VerifiedStoreBenefits';
 
 function Banner({ storeId, kind, eyebrow, title, description }: { storeId: string; kind: 'campaign' | 'payment' | 'guide'; eyebrow: string; title: string; description: string }) {
   const Icon = kind === 'payment' ? CreditCard : kind === 'guide' ? TicketCheck : ShoppingBag;
@@ -33,6 +34,8 @@ export default function AliStoreLanding({ store, coupons, expiredCoupons, produc
   const ordered = [...ongoing, ...upcoming];
   const count = ongoing.reduce((n, c) => n + aliOfferRows(c).filter(r => r.code).length, 0);
   const storeUrl = safeAffiliateUrl(store.website_url) || (ongoing[0] ? aliOfferInfo(ongoing[0]).url : null);
+  // Reuse an existing verified product link verbatim; never synthesize attribution URLs.
+  const benefitsUrl = storeUrl || (store.id === 'shokz' ? safeAffiliateUrl(expiredCoupons.find(c => c.id === 'coupon-1787061858306-shokz')?.affiliate_url) : null);
   const paymentOffers = ongoing.map(c => ({ coupon: c, content: aliPaymentContent(c.content_body || '') })).filter(c => c.content);
   const month = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', timeZone: 'Asia/Seoul' }).format(new Date(now));
   const updated = dateModified ? new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Seoul' }).format(new Date(dateModified)) : null;
@@ -44,7 +47,8 @@ export default function AliStoreLanding({ store, coupons, expiredCoupons, produc
       <div className="mt-6 flex items-center gap-4"><div className={styles.brand} aria-hidden="true">{store.id === 'aliexpress' ? <>Ali<span>Express</span></> : <span className="text-base leading-tight">{store.name}</span>}</div><div><p className="mb-1 text-xs font-bold tracking-widest text-[var(--store-accent)]">COUPONTALK SHOPPING GUIDE</p><h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{guided ? storeGuideTitle(store.name, store.guide_content) : `${store.name} 할인코드·혜택`}</h1></div></div>
       <p className="mt-4 text-sm leading-6 text-slate-600">{store.id === 'socar' ? '친구 초대 쿠폰·신규 쏘카존 할인·예약 요금을 비교하세요. 혜택마다 대상과 적용 조건이 다릅니다.' : <>지금 등록된 프로모션부터 결제 혜택까지.<br className="sm:hidden" /> 내 구매 금액에 맞는 할인을 한곳에서 확인하세요.</>}</p>
       {store.id === 'socar' && <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50 p-4"><p className="text-sm font-semibold">초대 대상 1만원 쿠폰 · 신규 쏘카존 15% 할인</p><p className="mt-2 text-xs leading-6 text-slate-600">2026.11.24 공식 기본 혜택 확인. 별도 입력용 공통 코드는 없으며, 내 계정의 쿠폰과 예약 조건을 확인하세요.</p>{storeUrl && <a href={storeUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-blue-700 px-4 py-3 text-center font-bold text-white">쏘카 쿠폰·예약 요금 확인 ↗</a>}<a href="#socar-benefits" className="mt-3 inline-block text-sm font-semibold text-blue-800 underline">카드 할인과 적용 조건 비교</a></div>}
-      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500"><span><span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-500" />진행 기간 내 행사 {ongoing.length}개 · 코드 {count}종</span>{upcoming.length > 0 && <span>시작 예정 {upcoming.length}개</span>}{updated && <span>내용 수정 {updated}</span>}</div>
+      <VerifiedStoreBenefits storeId={store.id} affiliateUrl={benefitsUrl} />
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500"><span><span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-500" />등록 행사 {ongoing.length}개 · 공통 코드 {count}종{verifiedStoreTitles[store.id] ? ' · 조건부 혜택은 위 안내 참고' : ''}</span>{upcoming.length > 0 && <span>시작 예정 {upcoming.length}개</span>}{updated && <span>내용 수정 {updated}</span>}</div>
       <p className="mt-3 text-[11px] text-slate-400">제휴 링크를 통한 구매 시 쿠폰톡이 수수료를 받을 수 있습니다. 실제 적용은 판매처 결제 화면을 확인하세요.</p>
     </header>
 

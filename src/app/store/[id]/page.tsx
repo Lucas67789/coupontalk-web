@@ -1,4 +1,5 @@
 import SocarBenefits from '@/components/SocarBenefits';
+import { verifiedStoreTitles } from '@/components/VerifiedStoreBenefits';
 import AliStoreLanding from '@/components/AliStoreLanding';
 import { aliCouponTiers } from '@/lib/ali-coupon-tiers';
 import { storeEventStatus } from '@/lib/store-event-status';
@@ -46,8 +47,8 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
     const guided = storeId !== 'usimsa' && hasStoreGuide(store.tags);
     const previewImages = [...new Set([...(storeId === 'aliexpress' ? ['https://coupontalk.kr/images/ali-store/campaign.webp', 'https://coupontalk.kr/images/ali-store/payment.webp', 'https://coupontalk.kr/images/ali-store/guide.webp'] : []), ...contentImages(guided ? store.guide_content : ''), ...activeCoupons.flatMap(c => contentImages(c.content_body))])].slice(0, 8);
 
-    const title = guided ? storeGuideTitle(store.name, store.guide_content) : activeCoupons.length ? (storeId === 'hotelskr' ? '호텔스닷컴 할인코드' : `${store.name} 할인코드 | ${currentYear}년 ${currentMonth}월 혜택·조건 비교`) : `${store.name} 할인 정보 | 현재 등록된 활성 쿠폰 없음`;
-    const description = guided ? store.description : travelStoreIntros[storeId] || (activeCoupons.length
+    const title = verifiedStoreTitles[storeId] || (guided ? storeGuideTitle(store.name, store.guide_content) : activeCoupons.length ? (storeId === 'hotelskr' ? '호텔스닷컴 할인코드' : `${store.name} 할인코드 | ${currentYear}년 ${currentMonth}월 혜택·조건 비교`) : `${store.name} 할인 정보 | 현재 등록된 활성 쿠폰 없음`);
+    const description = (guided || verifiedStoreTitles[storeId]) ? store.description : travelStoreIntros[storeId] || (activeCoupons.length
         ? `${store.name} 행사 ${activeCoupons.length}개 · 할인코드 ${codeCount}종. ${activeCoupons.slice(0, 2).map(c => c.discount).join(', ')}. 쿠폰별 적용 대상과 할인 한도, 사용 기간을 비교하세요.`
         : `${store.name}의 현재 등록된 활성 쿠폰은 없습니다. 지난 프로모션과 이용 시 확인할 조건을 안내하며, 새 혜택이 등록되면 이 페이지에서 확인할 수 있습니다.`);
 
@@ -125,7 +126,7 @@ export default async function StorePage(props: { params: Promise<{ id: string }>
 
     // 우선순위 3: 동적 FAQ 생성 로직 (DB에 없으면 기본 템플릿 사용)
     const defaultFaqs = defaultStoreFaqs(store.name, activeCoupons);
-    const faqs = guided ? parseFaqs(store.faqs) : isAgoda ? agodaFaqs : defaultFaqs;
+    const faqs = guided || verifiedStoreTitles[storeId] ? parseFaqs(store.faqs) : isAgoda ? agodaFaqs : defaultFaqs;
 
     const jsonLd = {
         '@context': 'https://schema.org',

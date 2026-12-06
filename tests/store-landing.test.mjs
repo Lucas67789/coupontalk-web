@@ -34,6 +34,7 @@ runInNewContext(ts.transpile(readFileSync(new URL('../src/components/AliStoreLan
   };
   if (name.endsWith('.css')) return {default: {}};
   if (name === './MarkdownRenderer') return {MarkdownRenderer: noop};
+  if (name === './VerifiedStoreBenefits') return {default: noop, verifiedStoreTitles: {shokz: '샥즈 할인·회원 혜택', toyotarent: '토요타렌트카 할인 조건'}};
   if (name === './AliOfferTable') return {default: ({storeName}) => createElement('p', null, storeName)};
   return {default: noop};
 } });
