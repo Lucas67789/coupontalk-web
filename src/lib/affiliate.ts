@@ -2,6 +2,11 @@
 // Long URLs: owner checked 2026-11-04. Trip.com and GamsGo: user-supplied / owner dashboard.
 // New or changed URLs remain blocked until ownership is verified and this registry is updated.
 const verifiedAffiliateUrls = new Set([
+  // User supplied for Hotels.com Guam GUAM12 code, 2026-12-09.
+  "http://app.ac/Q3CVjGJ43",
+  // User supplied Agoda partner CID 1959989 campaign URLs, 2026-12-02.
+  "https://www.agoda.com/ko-kr/EndofYearSale?cid=1959989",
+  "https://www.agoda.com/ko-kr/ChristmasSale?cid=1959989",
   // User supplied for AliExpress Black Friday, 2026-11-18.
   "http://app.ac/VEwfOfS63",
   // User supplied for Shokz OpenDot One, 2026-11-17.
