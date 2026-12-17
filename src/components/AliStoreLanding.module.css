@@ -8,3 +8,15 @@
 @media(max-width:640px){.header{padding:20px 16px}.brand{width:48px;height:48px;border-radius:14px;font-size:20px}.brand span{font-size:9px}.nav{padding:10px 16px;top:56px}.nav a{padding:9px 11px;font-size:12px}.section{padding:26px 16px}.sectionHeading h2{font-size:20px}.banner{min-height:210px}.bannerCopy{padding:26px 19px;width:72%}.bannerCopy h3{font-size:27px;letter-spacing:-1px}.bannerDescription{font-size:13px;margin-top:13px;max-width:180px}.eyebrow{font-size:8px;letter-spacing:1.3px;margin-bottom:13px}.art{object-position:65% center}.campaign::before,.payment::before{background:linear-gradient(90deg,rgba(0,0,0,.25),transparent)}.guide::before{background:linear-gradient(90deg,rgba(224,248,237,.94),rgba(224,248,237,.15))}}
 
 .merchantBanner.campaign,.merchantBanner.payment{background:var(--store-accent);color:white}.merchantBanner.guide{background:var(--store-soft);color:var(--store-ink)}.merchantBanner::before{background:none}.bannerIcon{position:absolute;right:5%;top:20%;width:24%;height:60%;opacity:.22;transform:rotate(-10deg)}
+
+.page[data-exclusive="shokz"] table code { white-space: nowrap; word-break: normal; }
+@media(max-width: 640px) {
+  .page[data-exclusive="shokz"] table,
+  .page[data-exclusive="shokz"] tbody { display: block; }
+  .page[data-exclusive="shokz"] thead { display: none; }
+  .page[data-exclusive="shokz"] tbody tr { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .page[data-exclusive="shokz"] tbody td:first-child { grid-column: 1 / -1; grid-row: 2; padding-top: 0; }
+  .page[data-exclusive="shokz"] table code { font-size: 16px; }
+  .page[data-exclusive="shokz"] .header { padding-block: 12px; }
+  .page[data-exclusive="shokz"] .section { padding-block: 16px; }
+}

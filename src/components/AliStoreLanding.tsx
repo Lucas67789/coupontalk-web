@@ -42,7 +42,7 @@ export default function AliStoreLanding({ store, coupons, expiredCoupons, produc
   const updated = dateModified ? new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Seoul' }).format(new Date(dateModified)) : null;
   const nav = [['#coupons', '할인코드'], ['#ali-events', '행사별 혜택'], ['#ali-payment', '결제 할인'], ['#quick-how-to', '사용 방법'], ['#faq', '자주 묻는 질문']];
 
-  return <div className={styles.page} data-store-theme={store.id} style={storeTheme(store.id) as CSSProperties}>
+  return <div className={styles.page} data-exclusive={exclusive ? "shokz" : undefined} data-store-theme={store.id} style={storeTheme(store.id) as CSSProperties}>
     <header className={styles.header}>
       <div className="flex items-center justify-between gap-3"><Link href="/store" className="text-xs text-slate-500 hover:text-[var(--store-accent)]">스토어 <ChevronRight className="inline" size={12} /> {store.name}</Link><span className="rounded-full bg-[var(--store-soft)] px-3 py-1 text-xs font-bold text-[var(--store-accent)]">{month}</span></div>
       <div className="mt-6 flex items-center gap-4"><div className={styles.brand} aria-hidden="true">{store.id === 'aliexpress' ? <>Ali<span>Express</span></> : <span className="text-base leading-tight">{store.name}</span>}</div><div><p className="mb-1 text-xs font-bold tracking-widest text-[var(--store-accent)]">COUPONTALK SHOPPING GUIDE</p><h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{exclusive ? exclusive.title : guided ? storeGuideTitle(store.name, store.guide_content) : `${store.name} 할인코드·혜택`}</h1></div></div>
@@ -57,7 +57,7 @@ export default function AliStoreLanding({ store, coupons, expiredCoupons, produc
 
     <section id="coupons" className={styles.section}>
       <div className={styles.sectionHeading}><div><p className={styles.kicker}>01 / PROMOTION CODES</p><h2>현재 할인코드·혜택 한눈에 보기</h2></div><span className={styles.pill}>{count}종</span></div>
-      <p className={styles.intro}>코드별 구매 조건을 비교하고 선택하세요. 중복 적용 여부는 각 행사 조건을 확인하세요.</p>
+      {exclusive ? <Link className="mb-3 inline-block text-sm font-bold text-blue-700 underline" href={`/store/shokz/coupon/${exclusive.id}`}>오픈닷 원 할인 계산과 사용법 보기</Link> : <p className={styles.intro}>코드별 구매 조건을 비교하고 선택하세요. 중복 적용 여부는 각 행사 조건을 확인하세요.</p>}
       {ongoing.length ? <AliOfferTable storeName={store.name} coupons={ongoing} now={now} summary /> : <div className={styles.empty}>현재 등록된 진행 기간 내 할인코드가 없습니다. 예정 행사는 아래에서 확인하세요.</div>}
       <a href="#ali-events" className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-slate-500">행사 기간과 상세 조건 보기 <ArrowDown size={14} /></a>
     </section>
